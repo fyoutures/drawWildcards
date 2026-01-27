@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wildcards</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background: #f2f2f2; }
+  h1 { text-align: center; }
+  .card { background: white; padding: 10px; margin: 10px 0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+  .title { font-weight: bold; font-size: 1.1em; }
+  .description { color: white; transition: color 0.5s; }
+  button { margin: 5px; padding: 10px 15px; font-size: 1em; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<h1>Wildcards</h1>
+<button onclick="shuffleDeck()">Mischia il mazzo</button>
+<button onclick="revealRound(1)">Svela Round 1</button>
+<button onclick="revealRound(2)">Svela Round 2</button>
+<button onclick="revealRound(3)">Svela Round 3</button>
+
+<div id="round1"></div>
+<div id="round2"></div>
+<div id="round3"></div>
+
+<script>
+const deck = [
+  {"title": "AI-UTO!", "description": "L'uso di algoritmi basati sull'intelligenza artificiale consente di ottimizzare i processi produttivi. Il commercio aumenta e i prezzi di molti beni diminuiscono.\n**Effetto** Sovvenzionare gratuitamente una moneta nell'efficienza energetica dei trasporti.\n**Effetto** Il bilancio ordinario aumenta di 5 monete. È necessario tassare la produzione di energia da carbone con due monete e investirle nella produzione di energia rinnovabile."},
+  {"title": "CARB-ON", "description": "Grazie ai cospicui investimenti nel settore dei motori elettrici, si stanno compiendo grandi progressi nel campo dell'efficienza energetica.\n**Effetto** Aumenta l'efficienza dei trasporti di un livello (senza alcun costo aggiuntivo).\n**Effetto** Azzeramento delle tasse sul carbone. Se sono già azzerate, si perdono 3 monete dal bilancio ordinario."},
+  {"title": "QUINDI... TUTTO BENE??", "description": "È stato votato un referendum sull'energia nucleare, in cui persone di tutto il mondo hanno deciso di investire in questo tipo di energia.\n**Effetto** Aumenta il tuo investimento nel nucleare di due livelli in questo turno (senza alcun costo aggiuntivo).\n**Effetto** Le misure di efficienza energetica, sia per i trasporti, gli edifici o l'industria, possono essere implementate a metà costo (due livelli costano una moneta)."},
+  {"title": "TWIST", "description": "Una nuova tecnologia relativa allo studio dei materiali porta a una diminuzione del costo delle batterie e le rende biodegradabili.\n**Effetto** Hai una moneta gratuita da sovvenzionare nel settore delle energie rinnovabili e 2 monete nel settore dell'elettrificazione dei trasporti.\n**Effetto** Sei obbligato a sovvenzionare 2 monete nel settore "Rifiuti e perdite"."},
+  {"title": "FAKE PLASTIC", "description": "È stata sviluppata una nuova tecnologia che produce un materiale sintetico con le stesse caratteristiche della plastica ma molto meno inquinante.\n**Effetto** Riduzione dell'utilizzo di petrolio. Riduzione dell'utilizzo di petrolio del 35%.\n**Effetto** Aumento dell'efficienza energetica degli edifici e delle industrie di 1 livello gratuitamente."},
+  {"title": "A FUOCO!", "description": "Un incendio di proporzioni senza precedenti devasta la foresta pluviale amazzonica, bruciandone più della metà.\n**Effetto** Il costo delle azioni nell'area "Basate sulla natura" triplica durante il gioco.\n**Effetto** Sovvenzionare il settore delle energie rinnovabili di un livello (senza spendere denaro del bilancio)."},
+  {"title": "CiaO2", "description": "Dopo molti sforzi, è possibile sviluppare una tecnologia efficiente per la rimozione della CO2, con un rapporto costi-benefici positivo.\n**Effetto** Aumentare di due tacche il cursore "tecnologico" nel campo della rimozione dell'anidride carbonica (gratuito)."},
+  {"title": "INTERNET PER TUTT*", "description": "Lo sviluppo di nuove tecnologie per la connessione Internet ad alta velocità consente alle persone di tutto il mondo di studiare e lavorare in remoto a livello globale.\n**Effetto** Riduzione della crescita demografica di due punti percentuali."},
+  {"title": "ELON MUSK", "description": "La persona più ricca del mondo non crede nel cambiamento climatico e decide di acquistare la più grande azienda di energie rinnovabili per metterla fuori mercato.\n**Effetto** Azzerare gli investimenti effettuati nelle energie verdi e nucleari. Se questa carta viene pescata nel primo turno, gli investimenti nelle energie verdi costano il doppio per tutta la durata del gioco."},
+  {"title": "ALLE ARMI!", "description": "Scoppia una guerra. Il costo dell'energia aumenta, si investe molto nell'industria militare e nel riarmo e poco nello sviluppo tecnologico sostenibile.\n**Effetto** Sei obbligato a sovvenzionare i combustibili fossili per soddisfare il forte fabbisogno energetico. Devi incentivare il settore delle energie convenzionali con un totale di 3 monete. Per questo round, non puoi tassare le energie convenzionali."},
+  {"title": "WELCOME", "description": "Aumento esponenziale della migrazione dovuto agli effetti dei cambiamenti climatici.\n**Effetto** Vengono introdotte politiche di integrazione efficaci, che portano allo sviluppo tecnologico. Il nuovo cursore zero carbonio viene aumentato di una tacca."},
+  {"title": "ANCORA TU?", "description": "Una pandemia costringe le persone all'isolamento forzato, con conseguenti ripercussioni sull'economia.\n**Effetto** Modifica del 10% dell'uso di petrolio, carbone e gas naturale nelle sottovariabili.\n**Effetto** La deforestazione diminuisce di un livello gratuitamente.\n**Effetto** Diminuzione della crescita economica di 4 livelli."},
+  {"title": "GO VEGAN", "description": "È diffusa la consapevolezza della necessità di un'alimentazione diversa: ci sono meno aziende agricole e le colture vengono convertite.\n**Effetto** Spendi due monete per ridurre le emissioni agricole del 20%."},
+  {"title": "NUCLEAR ALERT", "description": "Un terremoto causa problemi al sistema di raffreddamento di una centrale nucleare, interrompendone il funzionamento e provocando una fuga di materiali radioattivi.\n**Effetto** Spendi due monete nel settore dei rifiuti e delle fughe."},
+  {"title": "BACK TO THE PAST", "description": "Le piogge torrenziali prolungate causano il crollo di una grande diga utilizzata per la produzione di energia idroelettrica.\n **Effetto** Sei costretto a reinvestire in fonti energetiche non rinnovabili. Spendi tre monete a tua scelta per sovvenzionare fonti energetiche non convenzionali (petrolio, carbone, gas naturale, bioenergia). Per questo round, non puoi tassare le energie convenzionali."},
+  {"title": "NO COAL", "description": "A seguito di uno sciopero indetto dal sindacato dei minatori per protestare contro le condizioni di lavoro, un movimento sociale è riuscito a sensibilizzare l'opinione pubblica contro l'uso delle centrali elettriche a carbone.\n**Effetto** È necessario tassare la produzione di energia da carbone con due monete e investirle nella produzione di energia rinnovabile."},
+  {"title": "FLOOD", "description": "Un'inondazione di proporzioni senza precedenti ha colpito molte aree popolate, rendendo necessari interventi di emergenza per ripristinare e mettere in sicurezza le zone colpite.\n**Effetto** Il tuo budget ordinario diminuisce di 5 monete."},
+  {"title": "EUREKA", "description": "La fusione nucleare fredda viene finalmente realizzata: il costo dell'energia si riduce notevolmente e lo sviluppo tecnologico accelera. \n**Effetto** Le azioni di efficienza energetica, sia nel settore dei trasporti, dell'edilizia o dell'industria, possono essere realizzate a metà costo (due tacche costano una moneta)."}
+];
+
+let shuffledDeck = [];
+
+function shuffleDeck() {
+  shuffledDeck = deck.slice();
+  for (let i = shuffledDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffledDeck[i], shuffledDeck[j]] = [shuffledDeck[j], shuffledDeck[i]];
+  }
+  // Hide all cards
+  document.getElementById('round1').innerHTML = '';
+  document.getElementById('round2').innerHTML = '';
+  document.getElementById('round3').innerHTML = '';
+  alert("Mazzo mischiato!");
+}
+
+function revealRound(round) {
+  if (shuffledDeck.length === 0) {
+    alert("Mischia il mazzo prima di iniziare!");
+    return;
+  }
+  const start = (round - 1) * 3;
+  const cards = shuffledDeck.slice(start, start + 3);
+  const container = document.getElementById('round' + round);
+  container.innerHTML = '';
+  cards.forEach(card => {
+    const cardDiv = document.createElement('div');
+    cardDiv.className = 'card';
+    const titleDiv = document.createElement('div');
+    titleDiv.className = 'title';
+    titleDiv.textContent = card.title;
+    const descDiv = document.createElement('div');
+    descDiv.className = 'description';
+    descDiv.textContent = card.description;
+    descDiv.style.color = 'white'; // initially hidden
+    cardDiv.appendChild(titleDiv);
+    cardDiv.appendChild(descDiv);
+    container.appendChild(cardDiv);
+    // Reveal description on click
+    cardDiv.addEventListener('click', () => {
+      descDiv.style.color = 'black';
+    });
+  });
+}
+</script>
+</body>
+</html>
