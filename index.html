@@ -79,6 +79,9 @@ function revealRound(round) {
     titleDiv.textContent = card.title;
     const descDiv = document.createElement('div');
     descDiv.className = 'description';
+    descDiv.innerHTML = card.description
+      replace(/\n/g, "<br>")
+      replace(/\*\*(.*?)\*\*/g, "<b>$1</b>");
     descDiv.textContent = card.description;
     descDiv.style.color = 'white'; // initially hidden
     cardDiv.appendChild(titleDiv);
