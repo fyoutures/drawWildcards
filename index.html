@@ -1,98 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wildcards</title>
-<style>
-  body { font-family: Arial, sans-serif; padding: 20px; background: #f2f2f2; }
-  h1 { text-align: center; }
-  .card { background: white; padding: 10px; margin: 10px 0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-  .title { font-weight: bold; font-size: 1.1em; }
-  .description { color: white; transition: color 0.5s; }
-  button { margin: 5px; padding: 10px 15px; font-size: 1em; cursor: pointer; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wildcards</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f2f2f2;
+      margin: 0;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .controls {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      font-size: 1em;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background: #2d6cdf;
+      color: white;
+    }
+
+    button:hover {
+      background: #1f57b8;
+    }
+
+    .round {
+      margin-bottom: 25px;
+    }
+
+    .round h2 {
+      margin-bottom: 10px;
+    }
+
+    .card {
+      background: white;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+    }
+
+    .title {
+      font-weight: bold;
+      font-size: 1.1em;
+      margin-bottom: 8px;
+    }
+
+    .description {
+      color: white;
+      transition: color 0.5s;
+      line-height: 1.5;
+    }
+  </style>
 </head>
 <body>
+  <h1>Wildcards</h1>
 
-<h1>Wildcards</h1>
-<button onclick="shuffleDeck()">Shuffle Deck</button>
-<button onclick="revealRound(1)">Reveal Round 1</button>
-<button onclick="revealRound(2)">Reveal Round 2</button>
-<button onclick="revealRound(3)">Reveal Round 3</button>
+  <div class="controls">
+    <button onclick="shuffleDeck()">Shuffle Deck</button>
+    <button onclick="revealRound(1)">Reveal Round 1</button>
+    <button onclick="revealRound(2)">Reveal Round 2</button>
+    <button onclick="revealRound(3)">Reveal Round 3</button>
+  </div>
 
-<div id="round1"></div>
-<div id="round2"></div>
-<div id="round3"></div>
+  <div id="round1" class="round"></div>
+  <div id="round2" class="round"></div>
+  <div id="round3" class="round"></div>
 
-<script>
-const deck = [
-  {"title": "I-HELP!", "description": "The use of algorithms based on artificial intelligence makes it possible to optimise production processes. Trade increases and the prices of many goods lowers.\n**Effect** Subsidize a coin in transport energy efficiency for free.\n**Effect** The ordinary budget increases by 5 coins.have to tax coal-based energy production by two coins, and invest them in renewable energy production."},
-  {"title": "CARB-ON", "description": "As a result of large investments in the field of electric motors, great strides are being made in the field of energy efficiency.\n**Effect** Increase transport efficiency by one notch each (at no cost to you).\n**Effect** Zero the taxation on Coal. If it is already at zero, you lose 3 coins from the regular budget."},
-  {"title": "SO… ALL GOOD?", "description": "A referendum was voted on nuclear energy, in which people all over the world decided to invest in this type of energy.\n**Effect** Increase your investment in Nuclear by two notches this turn (at no cost to you).\n**Effect** Energy efficiency measures, whether for transport, buildings or industry, can be implemented at half the cost (two notches cost one coin)."},
-  {"title": "TWIST", "description": "A new technology related to the study of materials leads to a decrease in the cost of batteries and makes them biodegradable.\n**Effect** You have one free coin to subsidize in the renewables sector, and 2 coins in the transport electrification sector.\n**Effect** You are obliged to subsidize 2 coins in the 'Waste and leakage' sector."},
-  {"title": "FAKE PLASTIC", "description": "A new technology has been developed that produces a synthetic material with the same characteristics as plastic but much less polluting.\n**Effect** Decrease oil utilisation. Decrease oil use by 35%.\n**Effect** Increase the energy efficiency of buildings and industries by 1 notch for free."},
-  {"title": "FIRE FIRE!", "description": "A fire of unprecedented proportions ravages the Amazon rainforest, burning more than half of it.\n**Effect** The cost of actions in the 'Nature based' area triples throughout the game.\n**Effect** Subsidize the renewable sector by one notch (without spending budget money)."},
-  {"title": "CiaO2", "description": "After much effort, an efficient CO2 removal technology can be developed, whose cost-benefit balance is positive.\n**Effect** Increase the 'technological' slider in the carbon dioxide removal field by two notches (free)."},
-  {"title": "INTERNET FOR EVERYONE", "description": "The development of new technologies for high-speed Internet connection allows people all over the world to study and work remotely globally.\n**Effect** Decrease population growth by two notches."},
-  {"title": "ELON MUSK", "description": "The richest person in the world does not believe in climate change, and decides to buy the largest renewable energy company to put it out of business.\n**Effect** Bring investments made in green energies and nuclear energies to zero. If you draw this card in the first round, investments in green energies cost twice as much for the whole game."},
-  {"title": "TO THE ARMS!", "description": "A war breaks out. The cost of energy goes up, much is invested in the military industry and rearmament and little in sustainable technological development.\n**Effect** You are obliged to subsidize fossil fuels to meet the strong need for energy. You must incentivise the area of conventional energies by a total of 3 coins. For this round, you cannot tax conventional energies."},
-  {"title": "WELCOME", "description": "Exponential increase in migration due to the effects of climate change.\n**Effect** Effective integration policies are introduced, leading to technological development. The new zero carbon slider is increased by one notch."},
-  {"title": "YOU, AGAIN?", "description": "A pandemic leads people into forced isolation, with a consequent effect on the economy.\n**Effect** Change the use of oil, coal and natural gas in the sub-variables by 10%.\n**Effect** Deforestation decreases by one notch for free.\n**Effect** Decrease economic growth by 4 notches."},
-  {"title": "GO VEGAN", "description": "There is widespread awareness of the need for a different diet: there are fewer farms, and crops are converted.\n**Effect** Spend two coins to reduce Agricultural Emissions by 20%."},
-  {"title": "NUCLEAR ALERT", "description": "An earthquake causes problems in the cooling system of a nuclear power plant, stopping its operation and causing a leakage of radioactive materials.\n**Effect** Spend two coins in the waste and leakage sector."},
-  {"title": "BACK TO THE PAST", "description": "Prolonged torrential rains lead to the collapse of a major dam used to produce hydroelectric power.\n**Effect** You are forced to reinvest in non-renewable energy sources. You spend three coins in your choice for subsidizing non-conventional energy sources (oil, coal, natural gas, bioenergy). For this round, you cannot tax conventional energies."},
-  {"title": "NO COAL", "description": "Following a strike by the miners' union over their working conditions, a social movement succeeded in raising awareness against the use of coal-fired power stations.\n**Effect** You have to tax coal-based energy production by two coins, and invest them in renewable energy production."},
-  {"title": "FLOOD", "description": "An unprecedented large flood hit many populated areas, requiring emergency spending to restore and secure the affected areas.\n**Effect** Your ordinary budget decreases by 5 coins."},
-  {"title": "EUREKA", "description": "Cold nuclear fusion is finally carried out: the cost of energy is greatly reduced, technological development accelerates.\n**Effect** Energy efficiency actions, whether for transport, buildings or industry, can be done at half the cost (two notches cost one coin)."}
-];
+  <script>
+    const deck = [
+      {
+        title: "I-HELP!",
+        description: "The use of algorithms based on artificial intelligence makes it possible to optimise production processes. Trade increases and the prices of many goods lowers.\n**Effect** Subsidize a coin in transport energy efficiency for free.\n**Effect** The ordinary budget increases by 5 coins.have to tax coal-based energy production by two coins, and invest them in renewable energy production."
+      },
+      {
+        title: "CARB-ON",
+        description: "As a result of large investments in the field of electric motors, great strides are being made in the field of energy efficiency.\n**Effect** Increase transport efficiency by one notch each (at no cost to you).\n**Effect** Zero the taxation on Coal. If it is already at zero, you lose 3 coins from the regular budget."
+      },
+      {
+        title: "SO… ALL GOOD?",
+        description: "A referendum was voted on nuclear energy, in which people all over the world decided to invest in this type of energy.\n**Effect** Increase your investment in Nuclear by two notches this turn (at no cost to you).\n**Effect** Energy efficiency measures, whether for transport, buildings or industry, can be implemented at half the cost (two notches cost one coin)."
+      },
+      {
+        title: "TWIST",
+        description: "A new technology related to the study of materials leads to a decrease in the cost of batteries and makes them biodegradable.\n**Effect** You have one free coin to subsidize in the renewables sector, and 2 coins in the transport electrification sector.\n**Effect** You are obliged to subsidize 2 coins in the 'Waste and leakage' sector."
+      },
+      {
+        title: "FAKE PLASTIC",
+        description: "A new technology has been developed that produces a synthetic material with the same characteristics as plastic but much less polluting.\n**Effect** Decrease oil utilisation. Decrease oil use by 35%.\n**Effect** Increase the energy efficiency of buildings and industries by 1 notch for free."
+      },
+      {
+        title: "FIRE FIRE!",
+        description: "A fire of unprecedented proportions ravages the Amazon rainforest, burning more than half of it.\n**Effect** The cost of actions in the 'Nature based' area triples throughout the game.\n**Effect** Subsidize the renewable sector by one notch (without spending budget money)."
+      },
+      {
+        title: "CiaO2",
+        description: "After much effort, an efficient CO2 removal technology can be developed, whose cost-benefit balance is positive.\n**Effect** Increase the 'technological' slider in the carbon dioxide removal field by two notches (free)."
+      },
+      {
+        title: "INTERNET FOR EVERYONE",
+        description: "The development of new technologies for high-speed Internet connection allows people all over the world to study and work remotely globally.\n**Effect** Decrease population growth by two notches."
+      },
+      {
+        title: "ELON MUSK",
+        description: "The richest person in the world does not believe in climate change, and decides to buy the largest renewable energy company to put it out of business.\n**Effect** Bring investments made in green energies and nuclear energies to zero. If you draw this card in the first round, investments in green energies cost twice as much for the whole game."
+      },
+      {
+        title: "TO THE ARMS!",
+        description: "A war breaks out. The cost of energy goes up, much is invested in the military industry and rearmament and little in sustainable technological development.\n**Effect** You are obliged to subsidize fossil fuels to meet the strong need for energy. You must incentivise the area of conventional energies by a total of 3 coins. For this round, you cannot tax conventional energies."
+      },
+      {
+        title: "WELCOME",
+        description: "Exponential increase in migration due to the effects of climate change.\n**Effect** Effective integration policies are introduced, leading to technological development. The new zero carbon slider is increased by one notch."
+      },
+      {
+        title: "YOU, AGAIN?",
+        description: "A pandemic leads people into forced isolation, with a consequent effect on the economy.\n**Effect** Change the use of oil, coal and natural gas in the sub-variables by 10%.\n**Effect** Deforestation decreases by one notch for free.\n**Effect** Decrease economic growth by 4 notches."
+      },
+      {
+        title: "GO VEGAN",
+        description: "There is widespread awareness of the need for a different diet: there are fewer farms, and crops are converted.\n**Effect** Spend two coins to reduce Agricultural Emissions by 20%."
+      },
+      {
+        title: "NUCLEAR ALERT",
+        description: "An earthquake causes problems in the cooling system of a nuclear power plant, stopping its operation and causing a leakage of radioactive materials.\n**Effect** Spend two coins in the waste and leakage sector."
+      },
+      {
+        title: "BACK TO THE PAST",
+        description: "Prolonged torrential rains lead to the collapse of a major dam used to produce hydroelectric power.\n**Effect** You are forced to reinvest in non-renewable energy sources. You spend three coins in your choice for subsidizing non-conventional energy sources (oil, coal, natural gas, bioenergy). For this round, you cannot tax conventional energies."
+      },
+      {
+        title: "NO COAL",
+        description: "Following a strike by the miners' union over their working conditions, a social movement succeeded in raising awareness against the use of coal-fired power stations.\n**Effect** You have to tax coal-based energy production by two coins, and invest them in renewable energy production."
+      },
+      {
+        title: "FLOOD",
+        description: "An unprecedented large flood hit many populated areas, requiring emergency spending to restore and secure the affected areas.\n**Effect** Your ordinary budget decreases by 5 coins."
+      },
+      {
+        title: "EUREKA",
+        description: "Cold nuclear fusion is finally carried out: the cost of energy is greatly reduced, technological development accelerates.\n**Effect** Energy efficiency actions, whether for transport, buildings or industry, can be done at half the cost (two notches cost one coin)."
+      }
+    ];
 
-let shuffledDeck = [];
+    let shuffledDeck = [];
 
-function shuffleDeck() {
-  shuffledDeck = deck.slice();
-  for (let i = shuffledDeck.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffledDeck[i], shuffledDeck[j]] = [shuffledDeck[j], shuffledDeck[i]];
-  }
-  // Hide all cards
-  document.getElementById('round1').innerHTML = '';
-  document.getElementById('round2').innerHTML = '';
-  document.getElementById('round3').innerHTML = '';
-  alert("Deck shuffled!");
-}
+    function formatDescription(text) {
+      return text
+        .replace(/\n/g, "<br>")
+        .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>");
+    }
 
-function revealRound(round) {
-  if (shuffledDeck.length === 0) {
-    alert("Please shuffle the deck first!");
-    return;
-  }
-  const start = (round - 1) * 3;
-  const cards = shuffledDeck.slice(start, start + 3);
-  const container = document.getElementById('round' + round);
-  container.innerHTML = '';
-  cards.forEach(card => {
-    const cardDiv = document.createElement('div');
-    cardDiv.className = 'card';
-    const titleDiv = document.createElement('div');
-    titleDiv.className = 'title';
-    titleDiv.textContent = card.title;
-    const descDiv = document.createElement('div');
-    descDiv.className = 'description';
-    descDiv.innerHTML = card.description
-    .replace(/\n/g, "<br>")
-    .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>");
-    descDiv.textContent = card.description;
-    descDiv.style.color = 'white'; // initially hidden
-    cardDiv.appendChild(titleDiv);
-    cardDiv.appendChild(descDiv);
-    container.appendChild(cardDiv);
-    // Reveal description on click
-    cardDiv.addEventListener('click', () => {
-      descDiv.style.color = 'black';
-    });
-  });
-}
-</script>
+    function shuffleDeck() {
+      shuffledDeck = deck.slice();
+
+      for (let i = shuffledDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffledDeck[i], shuffledDeck[j]] = [shuffledDeck[j], shuffledDeck[i]];
+      }
+
+      document.getElementById("round1").innerHTML = "";
+      document.getElementById("round2").innerHTML = "";
+      document.getElementById("round3").innerHTML = "";
+
+      alert("Deck shuffled!");
+    }
+
+    function revealRound(round) {
+      if (shuffledDeck.length === 0) {
+        alert("Please shuffle the deck first!");
+        return;
+      }
+
+      const start = (round - 1) * 3;
+      const cards = shuffledDeck.slice(start, start + 3);
+      const container = document.getElementById("round" + round);
+
+      container.innerHTML = `<h2>Round ${round}</h2>`;
+
+      cards.forEach(card => {
+        const cardDiv = document.createElement("div");
+        cardDiv.className = "card";
+
+        const titleDiv = document.createElement("div");
+        titleDiv.className = "title";
+        titleDiv.textContent = card.title;
+
+        const descDiv = document.createElement("div");
+        descDiv.className = "description";
+        descDiv.innerHTML = formatDescription(card.description);
+        descDiv.style.color = "white";
+
+        cardDiv.appendChild(titleDiv);
+        cardDiv.appendChild(descDiv);
+        container.appendChild(cardDiv);
+
+        cardDiv.addEventListener("click", () => {
+          descDiv.style.color = "black";
+        });
+      });
+    }
+  </script>
 </body>
 </html>
